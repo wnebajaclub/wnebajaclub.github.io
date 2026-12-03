@@ -169,7 +169,7 @@
      ]
     },
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAeCc=\"",
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAfCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
      "bucketId": "T1zyXCD4fkyXte5X2vSziGQAJK-b",
      "title": "Rolling Car",
@@ -177,7 +177,7 @@
      "assigneePriority": "8584147875243407829",
      "percentComplete": 0,
      "createdDateTime": "2026-08-15T18:42:41.1368137Z",
-     "dueDateTime": "2026-11-16T10:00:00Z",
+     "dueDateTime": "2026-11-30T10:00:00Z",
      "hasDescription": false,
      "previewType": "noPreview",
      "referenceCount": 0,
@@ -964,7 +964,7 @@
      ]
     },
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBBRCc=\"",
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBBSCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
      "bucketId": "JWBN_qeDJUCbwGAuv7oQHWQAIIPA",
      "title": "Pedals - Manufactured",
@@ -977,7 +977,7 @@
      "previewType": "noPreview",
      "referenceCount": 0,
      "checklistItemCount": 5,
-     "activeChecklistItemCount": 5,
+     "activeChecklistItemCount": 4,
      "priority": 5,
      "id": "SpMjsmFf6kCvg8DKlUH2HWQAGwIV",
      "createdBy": {
@@ -1559,9 +1559,9 @@
      ]
     },
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAaCc=\"",
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAbCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
-     "bucketId": "JWBN_qeDJUCbwGAuv7oQHWQAIIPA",
+     "bucketId": "T1zyXCD4fkyXte5X2vSziGQAJK-b",
      "title": "Steering Column - Mounted",
      "orderHint": "8584141717048672548P)",
      "assigneePriority": "",
@@ -1659,9 +1659,9 @@
      ]
     },
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAWCc=\"",
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAXCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
-     "bucketId": "JWBN_qeDJUCbwGAuv7oQHWQAIIPA",
+     "bucketId": "T1zyXCD4fkyXte5X2vSziGQAJK-b",
      "title": "Steering Column - Manufactured",
      "orderHint": "8584141717724713014PO",
      "assigneePriority": "",
@@ -1923,7 +1923,7 @@
      ]
     },
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBBSCc=\"",
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBBTCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
      "bucketId": "T1zyXCD4fkyXte5X2vSziGQAJK-b",
      "title": "Rear Axle - Complete",
@@ -1931,7 +1931,7 @@
      "assigneePriority": "",
      "percentComplete": 50,
      "createdDateTime": "2026-08-15T19:49:46.3379274Z",
-     "dueDateTime": "2026-11-22T10:00:00Z",
+     "dueDateTime": "2026-12-04T10:00:00Z",
      "hasDescription": false,
      "previewType": "noPreview",
      "referenceCount": 0,
@@ -12557,5 +12557,5 @@
    "displayName": "Ashlee Verdin"
   }
  ],
- "updated": "2026-12-03T04:31:15Z"
+ "updated": "2026-12-03T04:36:47Z"
 }
