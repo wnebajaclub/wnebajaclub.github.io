@@ -692,6 +692,12 @@ section { padding: 84px 0; }
 .sg-bluebear > .sponsor-card { flex: 0 0 calc((100% - 36px) / 3); min-width: 0; }
 @media (max-width: 900px) { .sg-bluebear > .sponsor-card { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 560px) { .sg-bluebear > .sponsor-card { flex-basis: 100%; } }
+/* Cub Supporter: 4 per row, short last row centred, names centred in cards.
+   Drops to 2 then 1 per row on smaller screens. */
+.sponsor-grid.sg-cub { display: flex; flex-wrap: wrap; justify-content: center; }
+.sg-cub > .sponsor-card { flex: 0 0 calc((100% - 54px) / 4); min-width: 0; align-items: center; text-align: center; }
+@media (max-width: 900px) { .sg-cub > .sponsor-card { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 560px) { .sg-cub > .sponsor-card { flex-basis: 100%; } }
 .sg-std { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .sg-major { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .sg-major { grid-template-columns: repeat(2, 1fr); } }
