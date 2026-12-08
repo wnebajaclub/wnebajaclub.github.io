@@ -36,72 +36,6 @@
    ],
    "tasks": [
     {
-     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAXCc=\"",
-     "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
-     "bucketId": "JWBN_qeDJUCbwGAuv7oQHWQAIIPA",
-     "title": "PCBs Assembled",
-     "orderHint": "8584072849576627979P\"",
-     "assigneePriority": "",
-     "percentComplete": 0,
-     "createdDateTime": "2026-11-10T14:46:27.9604271Z",
-     "dueDateTime": "2026-12-06T10:00:00Z",
-     "hasDescription": false,
-     "previewType": "noPreview",
-     "referenceCount": 0,
-     "checklistItemCount": 2,
-     "activeChecklistItemCount": 2,
-     "priority": 5,
-     "id": "VJ-oKIK33kekFxxbCQTTlWQAGoIJ",
-     "createdBy": {
-      "user": {
-       "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
-      },
-      "application": {
-       "displayName": null,
-       "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
-      }
-     },
-     "appliedCategories": {
-      "category21": true
-     },
-     "assignments": {
-      "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba": {
-       "@odata.type": "#microsoft.graph.plannerAssignment",
-       "assignedDateTime": "2026-11-10T14:46:27.960373Z",
-       "orderHint": "\"",
-       "assignedBy": {
-        "user": {
-         "displayName": null,
-         "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
-        },
-        "application": {
-         "displayName": null,
-         "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
-        }
-       }
-      }
-     },
-     "_assignments": [
-      {
-       "userId": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba",
-       "value": {
-        "@odata.type": "#microsoft.graph.plannerAssignment",
-        "assignedDateTime": "2026-11-10T14:46:27.960373Z",
-        "orderHint": "\"",
-        "assignedBy": {
-         "user": {
-          "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
-         },
-         "application": {
-          "displayName": null,
-          "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
      "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAfCc=\"",
      "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
      "bucketId": "T1zyXCD4fkyXte5X2vSziGQAJK-b",
@@ -1812,6 +1746,83 @@
         "assignedBy": {
          "user": {
           "id": "fc8b709b-11e6-47da-87da-88a92addc3bb"
+         },
+         "application": {
+          "displayName": null,
+          "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "@odata.etag": "W/\"JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAYCc=\"",
+     "planId": "QtpjjMGmo0-hNxOreCMleGQAAQgU",
+     "bucketId": "JWBN_qeDJUCbwGAuv7oQHWQAIIPA",
+     "title": "PCBs Assembled",
+     "orderHint": "8584072849576627979P\"",
+     "assigneePriority": "",
+     "percentComplete": 100,
+     "createdDateTime": "2026-11-10T14:46:27.9604271Z",
+     "dueDateTime": "2026-12-06T10:00:00Z",
+     "hasDescription": false,
+     "previewType": "noPreview",
+     "completedDateTime": "2026-12-08T16:12:20.3037895Z",
+     "referenceCount": 0,
+     "checklistItemCount": 2,
+     "activeChecklistItemCount": 2,
+     "priority": 5,
+     "id": "VJ-oKIK33kekFxxbCQTTlWQAGoIJ",
+     "createdBy": {
+      "user": {
+       "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
+      },
+      "application": {
+       "displayName": null,
+       "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
+      }
+     },
+     "completedBy": {
+      "user": {
+       "displayName": null,
+       "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
+      },
+      "application": {
+       "displayName": null,
+       "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
+      }
+     },
+     "appliedCategories": {
+      "category21": true
+     },
+     "assignments": {
+      "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba": {
+       "@odata.type": "#microsoft.graph.plannerAssignment",
+       "assignedDateTime": "2026-11-10T14:46:27.960373Z",
+       "orderHint": "\"",
+       "assignedBy": {
+        "user": {
+         "displayName": null,
+         "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
+        },
+        "application": {
+         "displayName": null,
+         "id": "75f31797-37c9-498e-8dc9-53c16a36afca"
+        }
+       }
+      }
+     },
+     "_assignments": [
+      {
+       "userId": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba",
+       "value": {
+        "@odata.type": "#microsoft.graph.plannerAssignment",
+        "assignedDateTime": "2026-11-10T14:46:27.960373Z",
+        "orderHint": "\"",
+        "assignedBy": {
+         "user": {
+          "id": "6f9a2bd5-8fd9-4cbc-917f-fbadb44c74ba"
          },
          "application": {
           "displayName": null,
@@ -12558,5 +12569,5 @@
    "displayName": "Ashlee Verdin"
   }
  ],
- "updated": "2026-12-08T10:50:36Z"
+ "updated": "2026-12-08T22:10:38Z"
 }
