@@ -136,6 +136,18 @@ section { padding: 84px 0; }
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
+/* Keep each nav label on one line, and tighten spacing on narrower desktop
+   widths so all the links fit before the mobile menu takes over at 900px. */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-bar { gap: 14px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.74rem; letter-spacing: 0.08em; }
+  .nav-cta { padding: 9px 14px !important; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .brand-mark { height: 48px; }
+}
 .nav-links a:hover { color: var(--gold); }
 .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
 .nav-cta {
