@@ -152,7 +152,8 @@ section { padding: 84px 0; }
 .nav-links a:hover { color: var(--gold); }
 .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
 /* "Baja Video Game" tab: a solid blue box shaped like the gold Support the
-   Team button, with a small gold "Coming Soon" line underneath. */
+   Team button, with "Coming Soon" on a hazard-stripe
+   construction banner underneath. */
 .nav-links a.nav-game {
   display: inline-block;
   background: var(--blue);
@@ -164,17 +165,23 @@ section { padding: 84px 0; }
 }
 .nav-links a.nav-game:hover,
 .nav-links a.nav-game.active { background: var(--blue-bright); color: var(--ink); }
-.nav-game-text { display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
+.nav-game-text { display: flex; flex-direction: column; align-items: stretch; gap: 5px; line-height: 1.1; text-align: center; }
+/* Second line: "Coming Soon" on a strip of construction hazard stripes,
+   matching the tape on the under-construction page. */
 .nav-links a.nav-game .nav-game-sub {
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
-  color: var(--gold);
+  display: block;
+  text-align: center;
+  padding: 2px 0;
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 6px, #04070d 6px 12px);
 }
-.nav-links a.nav-game:hover .nav-game-sub,
-.nav-links a.nav-game.active .nav-game-sub { color: #fff3c4; }
-@media (prefers-reduced-motion: no-preference) {
-  .nav-game-sub { animation: nav-game-pulse 2.4s ease-in-out infinite; }
-  @keyframes nav-game-pulse { 50% { opacity: 0.5; } }
+.nav-game-sub > span {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #04070d;
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 .nav-cta {
   background: var(--gold);
