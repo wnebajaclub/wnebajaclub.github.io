@@ -1685,7 +1685,7 @@ a.member.has-linkedin:focus-visible .li-tag {
   .hero { min-height: 86vh; }
 }
 
-/* ---------- temporary crowdfunding banner (assets/js/banner.js) ---------- */
+/* ---------- temporary top banner (assets/js/banner.js) ---------- */
 .promo-banner {
   position: relative;
   background: var(--gold);
