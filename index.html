@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261212">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261216">
 </head>
 <body>
 
@@ -196,6 +196,16 @@
           <p class="eyebrow">This Year&rsquo;s Focus</p>
           <div class="section-head" style="margin-bottom:0;">
             <h2>Project <span class="accent">GBR4</span></h2>
+            <div class="gbr-cd" id="gbr-cd" aria-live="polite" hidden>
+              <p class="gbr-cd-label" id="gbr-cd-label">GBR4 Reveal</p>
+              <div class="gbr-cd-units">
+                <div class="gbr-cd-unit"><span class="gbr-cd-num" data-u="d">--</span><span class="gbr-cd-lbl">Days</span></div>
+                <div class="gbr-cd-unit"><span class="gbr-cd-num" data-u="h">--</span><span class="gbr-cd-lbl">Hours</span></div>
+                <div class="gbr-cd-unit"><span class="gbr-cd-num" data-u="m">--</span><span class="gbr-cd-lbl">Min</span></div>
+                <div class="gbr-cd-unit"><span class="gbr-cd-num" data-u="s">--</span><span class="gbr-cd-lbl">Sec</span></div>
+              </div>
+              <p class="gbr-cd-when" id="gbr-cd-when"></p>
+            </div>
             <p class="lede" style="color:var(--ink);">GBR4 marks the fourth Baja vehicle designed and built by Golden Bear Racing since the team&rsquo;s start in 2014, and it&rsquo;s set to be our most capable yet. Built on over a decade of experience, GBR4 is being engineered to push the limits of what our team has accomplished, with the goal of becoming the highest-performing vehicle in Golden Bear Racing history.</p>
             <div class="btn-row" style="margin-top:22px;">
               <a class="btn btn-gold" href="countdown.html">Deadline Countdown</a>
@@ -437,5 +447,6 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/campaign.js"></script>
 <script src="assets/js/merch.js"></script>
+<script src="assets/js/home-countdown.js"></script>
 </body>
 </html>
