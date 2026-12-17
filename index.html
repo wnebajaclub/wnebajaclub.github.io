@@ -31,11 +31,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261216">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217">
 </head>
 <body>
 
-<script src="assets/js/banner.js?v=20261217"></script>
 <header class="site-header">
   <nav class="nav-bar">
     <a class="brand" href="index.html" aria-label="Golden Bear Racing - home">
@@ -188,6 +187,37 @@
       </figure>
     </div>
   </section>
+
+  <!-- ============ GRADUATING SENIORS (temporary) ============
+       Thanks our graduating seniors. Hides itself at data-end (Eastern time):
+       the second Friday of January, 6 AM.
+       To remove early: delete this <section> and the small <script> right after it. -->
+  <section class="grads" id="grads" aria-labelledby="grads-title" data-end="2027-01-08T06:00:00-05:00">
+    <div class="wrap">
+      <div class="grads-head">
+        <p class="eyebrow">Congratulations, Graduates</p>
+        <h2 id="grads-title">Thank You, <span class="accent">Seniors</span></h2>
+        <p class="grads-lede">Congratulations to our graduating seniors, and thank you for everything you&rsquo;ve given Golden Bear Racing. The team wouldn&rsquo;t be where it is without you.</p>
+      </div>
+      <div class="grads-grid">
+        <div class="member exec grad">
+          <div class="avatar"><img src="assets/img/team/kaede-wood.jpg" alt="Kaede Wood" loading="lazy"></div>
+          <div><div class="m-role">Chief Engineer</div><div class="m-name">Kaede Wood</div></div>
+        </div>
+        <div class="member exec grad">
+          <div class="avatar"><img src="assets/img/team/brandon-lang.jpg" alt="Brandon Lang" loading="lazy"></div>
+          <div><div class="m-role">Composites Lead</div><div class="m-name">Brandon Lang</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var s = document.getElementById("grads");
+      var end = new Date(s.getAttribute("data-end"));
+      if (!isNaN(end) && new Date() >= end) s.remove();
+    })();
+  </script>
 
   <!-- ============ GBR4 ============ -->
   <section id="gbr4">

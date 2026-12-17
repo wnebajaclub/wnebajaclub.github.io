@@ -13,11 +13,11 @@
 // Visitors can't close the banner; it stays up on every visit until ENDS passes.
 // To take it down early: set MESSAGE to "".
 const BANNER = {
-  MESSAGE: "Thank you and congratulations to our graduating seniors, Brandon Lang and Kaede Wood, for everything you've given Golden Bear Racing!",
-  ENDS: "2027-01-08T06:00:00-05:00", // second Friday of January, 6 AM Eastern
+  MESSAGE: "",
+  ENDS: "",
   URL: "",
   BUTTON: "",
-  LABEL: "Congratulations to our graduating seniors",
+  LABEL: "Announcement",
 };
 
 (function () {
