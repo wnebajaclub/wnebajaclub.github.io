@@ -60,6 +60,7 @@ a{color:var(--goldInk)}
 .kick{color:var(--gold);font-weight:700;font-size:15px}
 .kick b{color:var(--blue);margin-right:10px}
 .ah-hero h1{text-shadow:0 3px 18px rgba(0,0,0,.55);font-size:clamp(36px,6vw,58px);font-weight:800;margin:10px 0 14px;max-width:780px}
+.ah-hero h1 .g{color:var(--gold)}
 .ah-hero p{max-width:620px;margin:0;color:#DDE3F0;font-size:17px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .top{position:absolute;top:0;left:0;right:0;z-index:1}
 .top .wrap{display:flex;justify-content:flex-end;align-items:center;padding-block:18px;gap:12px;flex-wrap:wrap}
@@ -74,7 +75,7 @@ a{color:var(--goldInk)}
 <svg aria-hidden="true" viewBox="0 0 260 220"><g stroke="#E8B54A" stroke-width="3" fill="none"><path d="M30 230 L46 207" stroke-opacity=".85"/><path d="M60 187 L88 147" stroke-opacity=".85"/><path d="M104 124 L200 -14" stroke-opacity=".85"/><path d="M100 230 L120 201" stroke-opacity=".5"/><path d="M136 178 L170 129" stroke-opacity=".5"/><path d="M186 106 L280 -30" stroke-opacity=".5"/></g></svg>
 <div class="wrap">
 <div class="kick"><b>//</b>ALUMNI HIGHLIGHT SERIES</div>
-<h1>Once a Baja member, always a Baja member.</h1>
+<h1>Once a <span class="g">Baja Member</span>, always a <span class="g">Baja Member</span>!</h1>
 <p>Our alumni are out there doing big things, and we want the world to see it. This series shares your success on our Instagram and LinkedIn and gives you the chance to inspire the Golden Bears building this program today. Tell us what you did for the team and where it took you after graduation.</p>
 </div>
 </section>
@@ -263,7 +264,18 @@ function preview(){
 }
 $('f').addEventListener('input',preview);
 let url=null;
-$('pic').addEventListener('change',e=>{
+let shrinking=Promise.resolve();
+async function shrink(file){
+  try{
+    const bmp=await createImageBitmap(file);const k=Math.min(1,1800/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.86));if(!blob)return;
+    const nf=new File([blob],(file.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'});
+    const dt=new DataTransfer();dt.items.add(nf);if($('pic').files[0]===file)$('pic').files=dt.files;
+  }catch(err){}
+}
+$('pic').addEventListener('change',e=>{if(e.target.files[0])shrinking=shrink(e.target.files[0]);
   const f=e.target.files[0];if(url)URL.revokeObjectURL(url);
   if(!f){$('pv').hidden=true;$('ph').hidden=false;return}
   url=URL.createObjectURL(f);$('pv').src=url;$('pv').hidden=false;$('ph').hidden=true;
@@ -274,11 +286,15 @@ function body(){
   const L=[['Name',val('name')],['Graduation year',val('year')],['Email',val('email')],['LinkedIn',val('li')],['Instagram',val('ig')],['Major / degree',val('major')],['Role on the team',val('role')],['Semesters on the team',val('sem')],['Subsystems',picked],['What I built or led',val('did')],['Favorite Baja memory',val('mem')],['Company',val('co')],['Current job title',val('job')],['City and state',val('loc')],['How Baja prepared me',val('prep')],['Advice for current members',val('adv')],['Photo',$('pic').files[0]?'Attached: '+$('pic').files[0].name:'(none chosen)'],['OK to feature me','Yes']];
   return L.filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\n\n');
 }
-$('f').addEventListener('submit',e=>{
+const JF='263456487277068';
+let sending=false;
+window.addEventListener('beforeunload',e=>{if(sending){e.preventDefault();e.returnValue=''}});
+$('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const need=[['name','your name'],['year','your graduation year'],['email','your email'],['role','your role on the team'],['did','what you built or led'],['co','your company'],['adv','your advice for current members']];
   const miss=need.filter(([id])=>!val(id));
   if(miss.length){$('err').textContent='Please add '+miss.map(m=>m[1]).join(', ')+'.';$(miss[0][0]).focus();return}
+  if(!/^(19|20)\d\d$/.test(val('year'))){$('err').textContent='Please enter your graduation year as 4 digits, like 2024.';$('year').focus();return}
   if(!/^\S+@\S+\.\S+$/.test(val('email'))){$('err').textContent='Please check your email address.';$('email').focus();return}
   if(!$('ok').checked){$('err').textContent='Please tick the box to let us feature you.';$('ok').focus();return}
   $('err').textContent='';
@@ -286,12 +302,19 @@ $('f').addEventListener('submit',e=>{
   $('mail').href='mailto:wnegoldenbearracing@gmail.com?subject='+encodeURIComponent('Alumni Highlight Application: '+val('name'))+'&body='+encodeURIComponent(b+'\n\n(Photo attached)');
   const btn=document.querySelector('#f button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
   const show=ok=>{document.body.classList.toggle('thanks',ok);document.querySelector('main').style.display='none';$('sent').hidden=!ok;$('fallback').hidden=ok;$('done').classList.add('on');$('done').scrollIntoView();btn.disabled=false;btn.textContent='Send my application'};
-  const URL_='https://formsubmit.co/ajax/wnegoldenbearracing@gmail.com', subj='Alumni Highlight Application: '+val('name');
-  const ok=j=>j&&(j.success===true||j.success==='true');
-  const fd=new FormData();fd.append('_subject',subj);fd.append('_template','box');fd.append('_captcha','false');fd.append('Application',b);fd.append('Name',val('name'));fd.append('Email',val('email'));
-  const pic=$('pic').files[0];if(pic&&pic.size<9e6)fd.append('attachment',pic,pic.name);
-  fetch(URL_,{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(ok(j))return show(true);throw 0})
-   .catch(()=>fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',Application:b,Name:val('name'),Email:val('email')})}).then(r=>r.json()).then(j=>show(ok(j))).catch(()=>show(false)));
+  if(navigator.onLine===false){show(false);return}
+  await Promise.race([shrinking,new Promise(r=>setTimeout(r,8000))]);
+  const pic=$('pic').files[0];
+  if(pic&&pic.size>10e6){$('err').textContent='That photo is over 10 MB. Please pick a smaller one.';btn.disabled=false;btn.textContent='Send my application';return}
+  const d=new FormData(),nm=val('name').split(/\s+/),picked=[...document.querySelectorAll('#subs input:checked')].map(c=>c.value);
+  d.append('formID',JF);d.append('website','');
+  d.append('q3_q3_fullname1[first]',nm.length>1?nm.slice(0,-1).join(' '):nm[0]);d.append('q3_q3_fullname1[last]',nm.length>1?nm[nm.length-1]:'-');
+  const map={q4_q4_number2:'year',q5_q5_email3:'email',q6_q6_textbox4:'li',q25_instagram:'ig',q7_q7_textbox5:'major',q9_q9_textbox7:'role',q10_q10_dropdown8:'sem',q12_q12_textbox10:'oth',q13_q13_textarea11:'did',q14_q14_textarea12:'mem',q16_q16_textbox14:'co',q17_q17_textbox15:'job',q18_q18_textbox16:'loc',q19_q19_textarea17:'prep',q20_q20_textarea18:'adv'};
+  for(const k in map)if(val(map[k])&&(map[k]!=='oth'||picked.includes('Other')))d.append(k,val(map[k]));
+  picked.forEach(v=>d.append('q11_q11_checkbox9[]',v));d.append('q23_q23_checkbox21[]','I agree');
+  if(pic)d.append('q21_q21_fileupload19[]',pic,pic.name);
+  sending=true;show(true);
+  fetch('https://submit.jotform.com/submit/'+JF,{method:'POST',body:d,mode:'no-cors'}).then(()=>{sending=false}).catch(()=>{sending=false;show(false)});
 });
 $('back').addEventListener('click',()=>{document.body.classList.remove('thanks');$('done').classList.remove('on');document.querySelector('main').style.display='';});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('To: wnegoldenbearracing@gmail.com\n\n'+$('out').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select the text below to copy'}});
